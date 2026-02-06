@@ -1,6 +1,24 @@
+import prisma from "@/lib/prisma";
 import AddTodo from "./components/todos/AddTodo";
 
-export default function Home() {
+async function getData() {
+  const data = await prisma.todo.findMany({
+    select: {
+      title: true,
+      id: true,
+      isCompleted: true,
+    },
+    orderBy: {
+      createdAt: "asc",
+    },
+  });
+
+  return data;
+}
+
+export default async function Home() {
+  const data = await getData();
+
   return (
     <div className="w-screen py-20 flex justify-center flex-col items-center">
       <span className="text-4xl font-extrabold uppercase">Todo App</span>
@@ -11,6 +29,11 @@ export default function Home() {
       <div className="flex justify-center flex-col items-center">
         <AddTodo />
         {/* map todos */}
+        <div className="flex flex-col gap-5 items-center justify-center mt-10 w-screen">
+          {data.map((todo) => (
+            <div key={todo.id}>{todo.title}</div>
+          ))}
+        </div>
       </div>
     </div>
   );
