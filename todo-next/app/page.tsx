@@ -33,7 +33,7 @@ export default async function Home() {
         {/* map todos */}
         <div className="flex flex-col gap-5 items-center justify-center mt-10 w-screen">
           {data.map((todo) => (
-            <div key={todo.id}>
+            <div className="w-full" key={todo.id}>
               <Todo todo={todo} />
             </div>
           ))}

@@ -57,3 +57,15 @@ export async function editTodo(formData: FormData) {
 
   revalidatePath("/");
 }
+
+export async function deleteTodo(formData: FormData) {
+  const id = Number(formData.get("inputId"));
+
+  await prisma.todo.delete({
+    where: {
+      id,
+    },
+  });
+
+  revalidatePath("/");
+}
