@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import AddTodo from "./components/todos/AddTodo";
+import Todo from "./components/todos/Todo";
 
 async function getData() {
   const data = await prisma.todo.findMany({
@@ -7,6 +8,7 @@ async function getData() {
       title: true,
       id: true,
       isCompleted: true,
+      createdAt: true,
     },
     orderBy: {
       createdAt: "asc",
@@ -31,7 +33,9 @@ export default async function Home() {
         {/* map todos */}
         <div className="flex flex-col gap-5 items-center justify-center mt-10 w-screen">
           {data.map((todo) => (
-            <div key={todo.id}>{todo.title}</div>
+            <div key={todo.id}>
+              <Todo todo={todo} />
+            </div>
           ))}
         </div>
       </div>

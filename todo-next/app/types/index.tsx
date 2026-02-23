@@ -21,3 +21,10 @@ export interface buttonProps {
   actionButton?: boolean;
   bgColor: string;
 }
+
+export interface todoProps {
+  id: number;
+  title?: string | null;
+  isCompleted: boolean;
+  createdAt?: Date;
+}

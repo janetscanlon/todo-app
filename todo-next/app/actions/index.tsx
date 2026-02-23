@@ -18,6 +18,26 @@ export async function createTodo(formData: FormData) {
       title: input,
     },
   });
+  revalidatePath("/");
+}
 
+export async function changeStatus(formData: FormData) {
+  const id = Number(formData.get("inputId"));
+  const todo = await prisma.todo.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  const updateStatus = !todo?.isCompleted;
+
+  await prisma.todo.update({
+    where: {
+      id,
+    },
+    data: {
+      isCompleted: updateStatus,
+    },
+  });
   revalidatePath("/");
 }
