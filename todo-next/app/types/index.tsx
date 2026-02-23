@@ -19,7 +19,7 @@ export interface buttonProps {
   text: string | ReactNode;
   onClick?: () => void;
   actionButton?: boolean;
-  bgColor: string;
+  bgColor?: string;
 }
 
 export interface todoProps {

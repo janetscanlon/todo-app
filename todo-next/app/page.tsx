@@ -11,7 +11,7 @@ async function getData() {
       createdAt: true,
     },
     orderBy: {
-      createdAt: "asc",
+      createdAt: "desc",
     },
   });
 

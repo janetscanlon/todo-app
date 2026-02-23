@@ -41,3 +41,19 @@ export async function changeStatus(formData: FormData) {
   });
   revalidatePath("/");
 }
+
+export async function editTodo(formData: FormData) {
+  const id = Number(formData.get("inputId"));
+  const newTitle = formData.get("newTitle") as string;
+
+  await prisma.todo.update({
+    where: {
+      id,
+    },
+    data: {
+      title: newTitle,
+    },
+  });
+
+  revalidatePath("/");
+}
